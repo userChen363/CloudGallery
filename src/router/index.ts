@@ -14,6 +14,7 @@ import SpaceDetailPage from '@/pages/SpaceDetailPage.vue'
 import SearchPicturePage from '@/pages/SearchPicturePage.vue'
 import SpanceAnalyzePage from '@/pages/SpaceAnalyzePage.vue'
 import SpaceUserManage from '@/pages/admin/SpaceUserManage.vue'
+import UserUpdateMy from '@/pages/user/UserUpdateMy.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -21,6 +22,11 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+    },
+    {
+      path: '/update/my',
+      name: '更新信息',
+      component: UserUpdateMy,
     },
     {
       path: '/user/login',
@@ -80,7 +86,7 @@ const router = createRouter({
       component: SpaceDetailPage,
       props: true,
     },
-        {
+    {
       path: '/spaceUserManage/:id',
       name: '空间成员管理',
       component: SpaceUserManage,

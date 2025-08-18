@@ -694,7 +694,15 @@ declare namespace API {
   type UserRegisterRequest = {
     checkPassword?: string
     userAccount?: string
+    userAvatar?: string
     userPassword?: string
+  }
+
+  type UserUpdateMyRequest = {
+    userAvatar?: string
+    userName?: string
+    userPassword?: string
+    userProfile?: string
   }
 
   type UserUpdateRequest = {

@@ -48,7 +48,7 @@ const handleSubmit = async (values: any) => {
   const res = await userLoginUsingPost(values)
   // 登录成功，把登录态保存到全局状态中
   if (res.data.code === 0 && res.data.data) {
-    await loginUserStore.fetchLoginUser()
+    await loginUserStore.fetchLoginuser()
     message.success('登录成功')
     router.push({
       path: '/',

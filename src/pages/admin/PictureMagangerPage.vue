@@ -98,8 +98,6 @@
                         <a-popconfirm title="确定要删除这张图片吗？" ok-text="确认删除" cancel-text="取消"
                             @confirm="doDelete(record.id)">
                             <a-button type="link" danger>删除</a-button>
-
-
                         </a-popconfirm>
                     </a-space>
                 </template>
@@ -182,11 +180,11 @@ const columns = [
 ];
 
 
-// 数据  
+// 数据
 const dataList = ref([])
 const total = ref(0)
 
-// 搜索条件  
+// 搜索条件
 const serchParams = reactive<API.PictureQueryRequest>({
     current: 1,
     pageSize: 10,
@@ -194,7 +192,7 @@ const serchParams = reactive<API.PictureQueryRequest>({
     sortOrder: 'descend',
 })
 
-// 分页参数  
+// 分页参数
 const pagination = computed(() => {
     return {
         current: serchParams.current ?? 1,
@@ -205,7 +203,7 @@ const pagination = computed(() => {
     }
 })
 
-// 获取数据  
+// 获取数据
 const fetchData = async () => {
     const res = await listPictureByPageUsingPost({
         ...serchParams,
@@ -219,21 +217,21 @@ const fetchData = async () => {
     }
 }
 
-// 页面加载时请求一次  
+// 页面加载时请求一次
 onMounted(() => {
     fetchData()
 })
 
-// 获取数据  
+// 获取数据
 const doSearch = () => {
     console.log("搜索方法触发");
 
-    // 重置搜索条件  
+    // 重置搜索条件
     serchParams.current = 1
     fetchData()
 }
 
-// 表格变化处理  
+// 表格变化处理
 const doTableChange = (page: any) => {
     serchParams.current = page.current
     serchParams.pageSize = page.pageSize

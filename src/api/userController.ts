@@ -135,12 +135,27 @@ export async function userRegisterUsingPost(
   })
 }
 
-/** updateUser POST /api/user/update */
+/** updateUser POST /api/user/update 管理员更新用户信息接口 */
 export async function updateUserUsingPost(
   body: API.UserUpdateRequest,
   options?: { [key: string]: any }
 ) {
   return request<API.BaseResponseBoolean_>('/api/user/update', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    data: body,
+    ...(options || {}),
+  })
+}
+
+/** updateMyUser POST /api/user/update/my 更新个人信息接口 */
+export async function updateMyUserUsingPost(
+  body: API.UserUpdateMyRequest,
+  options?: { [key: string]: any }
+) {
+  return request<API.BaseResponseBoolean_>('/api/user/update/my', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
